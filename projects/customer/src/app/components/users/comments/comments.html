@@ -29,9 +29,12 @@
                         {{ comment.author }}
                     </h6>
 
-                    <span class="badge bg-warning text-dark">
-                        {{ comment.stars }} ★
-                    </span>
+                    <div class="text-warning">
+                        @for (star of [1, 2, 3, 4, 5]; track star) {
+                        <span class="star">
+                            {{ star <= comment.stars ? '★' : '☆' }} </span>
+                                }
+                    </div>
                 </div>
 
                 <p class="mb-0">
