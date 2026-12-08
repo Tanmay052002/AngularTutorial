@@ -17,6 +17,7 @@ export class UserImage {
     isWorking: false,
     income: 0,
     votes: 0,
+    comments: [],
   });
 
   childEvent = output<IUser>();

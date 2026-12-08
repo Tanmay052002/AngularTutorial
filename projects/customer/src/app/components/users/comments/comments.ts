@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from "@angular/core";
+import { IComments } from "../../../Model/comment.model";
 
 @Component({
   selector: 'app-comments',
@@ -8,5 +9,6 @@ import { Component } from '@angular/core';
 })
 export class Comments {
 
+  comments = input<IComments[]>([]);
   tab: number = 1;
 }

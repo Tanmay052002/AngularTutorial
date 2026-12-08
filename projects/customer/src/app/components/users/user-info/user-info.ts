@@ -18,5 +18,6 @@ export class UserInfo {
     isWorking: false,
     income: 0,
     votes: 0,
+    comments: []
   });
 }

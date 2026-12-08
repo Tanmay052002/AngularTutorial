@@ -1,3 +1,5 @@
+import { IComments } from "./comment.model";
+
 export interface IUser {
     firstName: string;
     lastName: string;
@@ -7,4 +9,5 @@ export interface IUser {
     avatar: string;
     income: number;
     votes: number;
+    comments: IComments[];
 }
