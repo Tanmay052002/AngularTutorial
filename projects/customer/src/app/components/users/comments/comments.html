@@ -1,0 +1,15 @@
+<div class="row">
+    <ul class="nav nav-tabs">
+        <li class="nav-item"><button (click)="tab=1" class="btn btn-link">All Comments</button></li>
+        <li class="nav-item"><button (click)="tab=2" class="btn btn-link">New Comments</button></li>
+    </ul>
+    <br />
+    @switch(tab){
+    @case(1){
+    <h6>Comments Comming Soon...</h6>
+    }
+    @case(2){
+    <h6>Comment Form Comming Soon...</h6>
+    }
+    }
+</div>
