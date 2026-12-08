@@ -21,13 +21,13 @@ import { USERDATA } from '../../Model/mocks';
   // encapsulation: ViewEncapsulation.ShadowDom
 })
 export class Users implements OnInit, OnDestroy {
-  user!: IUser;
+  user!: IUser[];
 
   ngOnInit(): void {
     this.user = USERDATA;
   }
   ngOnDestroy(): void {
-    this.user = {
+    this.user = [{
       firstName: '',
       lastName: '',
       dob: new Date(),
@@ -36,7 +36,7 @@ export class Users implements OnInit, OnDestroy {
       isWorking: false,
       income: 0,
       votes: 0,
-    };
+    }];
   }
   onMoreInfo(user: IUser) {
     alert(`Mr. ${user.firstName} is working with ${user.company}.`);

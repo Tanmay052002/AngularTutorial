@@ -1,18 +1,21 @@
 <div class="container">
     <ul class="list-group">
+        @for(usr of user;track $index;){
         <li class="list-group-item">
             <div class="row">
                 <div class="col-3 text-center">
-                    <app-user-image [user]="user" (childEvent)="onMoreInfo($event)"></app-user-image>
+                    <app-user-image [user]="usr" (childEvent)="onMoreInfo($event)"></app-user-image>
                 </div>
                 <div class="col-9">
-                    <app-user-info [user]="user">
-                        <h5>Header information</h5>
+
+                    <app-user-info [user]="usr">
+                        <h5>Header Information</h5>
                         <main>Main Content</main>
                         <footer>Footer Information</footer>
                     </app-user-info>
                 </div>
             </div>
         </li>
+        }
     </ul>
 </div>

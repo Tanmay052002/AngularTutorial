@@ -5,11 +5,12 @@ import { Signal } from './demo/signal/signal';
 import { LifeCycle } from './demo/life-cycle/life-cycle';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Directive } from './demo/directive/directive';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule],
+  imports: [Users, FormsModule, CommonModule, Directive],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None
