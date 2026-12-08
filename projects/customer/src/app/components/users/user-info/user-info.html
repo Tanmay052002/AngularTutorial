@@ -1,5 +1,9 @@
+<ng-content></ng-content>
+
 <h2>{{ user().firstName }} {{ user().lastName }}</h2>
 <p>Date of Birth : <span [innerHTML]="user().dob"></span></p>
 <p>Income : <span [innerText]="user().income"></span></p>
 <p>Total Votes : {{ user().votes }}</p>
 <input type="number" [(ngModel)]="user().votes" />
+
+<ng-content select="footer"></ng-content>
