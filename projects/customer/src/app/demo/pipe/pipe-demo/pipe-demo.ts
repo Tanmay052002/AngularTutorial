@@ -2,10 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { CountryCodePipe } from '../country-code-pipe';
 import { ReverseStringPipe } from '../reverse-string-pipe';
+import { FilterPipe } from '../filter-pipe';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-pipe-demo',
-  imports: [CommonModule, CountryCodePipe, ReverseStringPipe],
+  imports: [FormsModule, CommonModule, CountryCodePipe, ReverseStringPipe, FilterPipe, FormsModule],
   templateUrl: './pipe-demo.html',
   styleUrl: './pipe-demo.css',
 })
@@ -23,6 +25,21 @@ export class PipeDemo {
     setTimeout(() => resolve('Data from remote server arrived'), 3000);
   });
 
-  conatactNumber: number = 9876543219;
+  contactNumber: number = 9876543219;
+
+  todoCollection = [
+    { label: 'Learn Angular', status: "pending" },
+    { label: 'Learn React', status: "completed" },
+    { label: 'Learn Vue', status: "pending" },
+    { label: 'Learn Svelte', status: "completed" },
+  ]
+
+  filterStatus = "";
+
+  addTodo() {
+    // this.todoCollection.push({ label: 'New Item', status: 'pending' });
+    this.todoCollection = [{ label: 'New Item', status: 'pending' }, ...this.todoCollection];
+
+  }
 
 }
