@@ -6,11 +6,12 @@ import { LifeCycle } from './demo/life-cycle/life-cycle';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Directive } from './demo/directive/directive';
+import { PipeDemo } from './demo/pipe/pipe-demo/pipe-demo';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule, Directive],
+  imports: [Users, FormsModule, CommonModule, Directive, PipeDemo],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None
