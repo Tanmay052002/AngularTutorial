@@ -7,11 +7,12 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Directive } from './demo/directive/directive';
 import { PipeDemo } from './demo/pipe/pipe-demo/pipe-demo';
+import { Login } from './components/auth/login/login';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule, Directive, PipeDemo],
+  imports: [Users, FormsModule, CommonModule, Directive, PipeDemo,Login],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None
