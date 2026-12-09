@@ -9,11 +9,12 @@ import { Directive } from './demo/directive/directive';
 import { PipeDemo } from './demo/pipe/pipe-demo/pipe-demo';
 import { Login } from './components/auth/login/login';
 import { NewComments } from './components/users/comments/new-comments/new-comments';
+import { Register } from './components/auth/register/register';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule, Directive, PipeDemo, Login, NewComments],
+  imports: [Users, FormsModule, CommonModule, Register],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None

@@ -1,0 +1,15 @@
+.ng-dirty.ng-invalid[name="username"] {
+    border-bottom: 4px rgb(138, 16, 16) solid;
+}
+
+.ng-dirty.ng-valid[name="username"] {
+    border-bottom: 4px rgb(63, 237, 63) solid;
+}
+
+.ng-dirty.ng-invalid[name="password"] {
+    border-bottom: 4px rgb(138, 16, 16) solid;
+}
+
+.ng-dirty.ng-valid[name="password"] {
+    border-bottom: 4px rgb(63, 237, 63) solid;
+}
