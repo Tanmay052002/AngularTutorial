@@ -55,7 +55,10 @@
     }
 
     @case(2) {
-    <h6 class="mt-3">Comment Form Coming Soon...</h6>
+    <div class="mt-3">
+        <app-new-comments (commentSubmitted)="addComment($event)">
+        </app-new-comments>
+    </div>
     }
 
     }

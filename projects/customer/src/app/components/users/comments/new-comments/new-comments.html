@@ -1,0 +1,64 @@
+<div class="row">
+    <div class="col-8 offset-2">
+        <form #newComment="ngForm" (ngSubmit)="submitForm(newComment)">
+            <!-- email -->
+            <div class=" form-floating mb-3">
+                <input type="email" required email class="form-control" name="email" placeholder="" ngModel
+                    #email="ngModel" />
+                <label for="email">Author Email</label>
+            </div>
+            @if (email.invalid && (email.touched || email.dirty)) {
+            @if (email.hasError('required')) {
+            <p class="alert alert-danger">Email is mandatory field</p>
+            }
+            @if (email.hasError('email')) {
+            <p class="alert alert-danger">Email should be in proper format</p>
+            }
+            }
+            <div class="mb-3">
+                <label for="commentBody" class="form-label">Comment Body</label>
+                <textarea required minlength="5" class="form-control" name="commentBody" id="commentBody" rows="1"
+                    ngModel #textArea="ngModel"></textarea>
+            </div>
+            @if (textArea.invalid && (textArea.touched || textArea.dirty)) {
+            @if (textArea.hasError('required')) {
+            <p class="alert alert-danger">textArea is mandatory field</p>
+            }
+            @if (textArea.hasError('minlength')) {
+            <p class="alert alert-danger">Text Area 5 is Minimum Length</p>
+            }
+            }
+            <div class="mb-3">
+                <label for="starRating" class="form-label">Rating</label>
+                <select required ngModel class="form-select" name="starRating" id="starRating">
+
+                    <option [ngValue]="null" disabled>Select one</option>
+                    <option [ngValue]="1">⭐</option>
+                    <option [ngValue]="2">⭐⭐</option>
+                    <option [ngValue]="3">⭐⭐⭐</option>
+                    <option [ngValue]="4">⭐⭐⭐⭐</option>
+                    <option [ngValue]="5">⭐⭐⭐⭐⭐</option>
+
+                </select>
+            </div>
+            <!-- buttons -->
+            <div class="row">
+                <div class="col">
+                    <div class="d-grid">
+                        <button [disabled]="!newComment.valid" class="btn btn-primary" type="submit">
+                            Post
+                        </button>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="d-grid">
+                        <button class="btn btn-secondary" type="button" (click)="newComment.reset()">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>

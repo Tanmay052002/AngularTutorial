@@ -8,11 +8,12 @@ import { CommonModule } from '@angular/common';
 import { Directive } from './demo/directive/directive';
 import { PipeDemo } from './demo/pipe/pipe-demo/pipe-demo';
 import { Login } from './components/auth/login/login';
+import { NewComments } from './components/users/comments/new-comments/new-comments';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule, Directive, PipeDemo,Login],
+  imports: [Users, FormsModule, CommonModule, Directive, PipeDemo, Login, NewComments],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None
