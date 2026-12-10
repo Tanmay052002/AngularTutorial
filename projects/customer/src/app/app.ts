@@ -12,11 +12,13 @@ import { NewComments } from './components/users/comments/new-comments/new-commen
 import { Register } from './components/auth/register/register';
 import { CompA } from './demo/services/comp-a/comp-a';
 import { CompB } from './demo/services/comp-b/comp-b';
+import { Observable } from 'rxjs';
+import { ObservableDemo } from './demo/observable-demo/observable-demo';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule, Register, CompA, CompB],
+  imports: [Users, FormsModule, CommonModule, Register, CompA, CompB, ObservableDemo],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None
