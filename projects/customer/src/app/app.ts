@@ -10,11 +10,13 @@ import { PipeDemo } from './demo/pipe/pipe-demo/pipe-demo';
 import { Login } from './components/auth/login/login';
 import { NewComments } from './components/users/comments/new-comments/new-comments';
 import { Register } from './components/auth/register/register';
+import { CompA } from './demo/services/comp-a/comp-a';
+import { CompB } from './demo/services/comp-b/comp-b';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule, Register],
+  imports: [Users, FormsModule, CommonModule, Register, CompA, CompB],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None
