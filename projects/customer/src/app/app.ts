@@ -14,11 +14,12 @@ import { CompA } from './demo/services/comp-a/comp-a';
 import { CompB } from './demo/services/comp-b/comp-b';
 import { Observable } from 'rxjs';
 import { ObservableDemo } from './demo/observable-demo/observable-demo';
+import { Todo } from './demo/services/todo/todo';
 
 @Component({
   selector: 'app-root',
   // imports: [RouterOutlet],
-  imports: [Users, FormsModule, CommonModule, Register, CompA, CompB, ObservableDemo],
+  imports: [Users, FormsModule, CommonModule, Register, CompA, CompB, ObservableDemo, Todo],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation: ViewEncapsulation.None

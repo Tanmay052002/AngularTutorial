@@ -1,0 +1,16 @@
+<div class="container">
+    <h2 class="text-center mb-3">My Todos</h2>
+
+    <div class="row">
+        @for(todo of todoCollection; track $index){
+
+        <div class="col-4 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="text-canter">{{todo.title| uppercase}}</h5>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>
