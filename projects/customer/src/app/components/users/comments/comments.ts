@@ -21,6 +21,6 @@ export class Comments {
 
     console.log('UPDATED COMMENTS:', this.comments());
 
-    this.tab = 1;
+    this.tab = 0;
   }
 }

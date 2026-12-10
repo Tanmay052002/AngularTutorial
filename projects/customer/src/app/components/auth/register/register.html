@@ -33,7 +33,43 @@
             @if (password.hasError('email')) {
             <p class="alert alert-danger">Password Minimum length is 6</p>
             }
+            @if (password.hasError('exclamation')) {
+            <p class="alert alert-danger">Password Must contain '!' Sign</p>
             }
+            }
+
+            <!-- confirm password -->
+            <div class="form-floating mb-3">
+                <input type="password" formControlName="cnfPassword" class="form-control" name="cnfPassword"
+                    placeholder="" />
+                <label for="cnfPassword">Confirm Password</label>
+            </div>
+            @if (cnfPassword.invalid && (cnfPassword.touched || cnfPassword.dirty)){
+
+            @if (cnfPassword.hasError('passwordMismatch')) {
+            <p class="alert alert-danger">Password Dosen't Matching</p>
+            }
+            }
+
+            <!-- Hobbies -->
+            <button class="btn btn-sm btn-outline-success" (click)="addHobby()">Add Hobby</button>
+            <div formArrayName="Hobbies">
+                @for(hobby of hobbies.controls; track hobby;let i = $index){
+                <br />
+                <div class="row">
+                    <div class="col-10">
+                        <input type="text" [formControlName]="i" class="form-control"
+                            placeholder="add new hobby here..." />
+                    </div>
+                    <div class="col-2">
+                        <div class="d-grid">
+                            <button class="btn btn-sm btn-outline-danger" (click)="removeHobby(i)">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+            <br />
 
             <!-- button -->
             <div class="row">
@@ -50,4 +86,4 @@
             </div>
         </form>
     </div>
-</div>s
+</div>
