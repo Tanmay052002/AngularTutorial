@@ -1,0 +1,35 @@
+<div class="container my-4">
+
+    <ul class="list-group shadow-sm rounded-3 overflow-hidden">
+
+        @for (usr of user; track $index) {
+
+        <li class="list-group-item p-3">
+
+            <div class="row align-items-center g-3">
+
+                <!-- User Image -->
+                <div class="col-12 col-md-3 text-center">
+                    <app-user-image [user]="usr" (childEvent)="onMoreInfo($event)">
+                    </app-user-image>
+                </div>
+
+                <!-- User Information -->
+                <div class="col-12 col-md-9">
+                    <app-user-info [user]="usr">
+                        <h5>Header Information</h5>
+                        <main>Main Content</main>
+                        <footer>Footer Information</footer>
+                    </app-user-info>
+                </div>
+            </div>
+            <app-comments [comments]="usr.comments"></app-comments>
+
+        </li>
+        <br>
+
+        }
+
+    </ul>
+
+</div>
