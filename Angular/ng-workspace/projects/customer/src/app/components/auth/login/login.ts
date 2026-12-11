@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { routes } from '../../../app.routes';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -10,7 +12,9 @@ import { FormsModule, NgForm } from '@angular/forms';
 })
 export class Login {
 
+  router = inject(Router)
   submitForm(loginForm: NgForm) {
     console.log(loginForm.value);
+    this.router.navigate(["/users"]);
   }
 }
