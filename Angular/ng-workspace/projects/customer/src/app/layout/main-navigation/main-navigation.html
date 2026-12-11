@@ -1,11 +1,24 @@
-<header>
-    <nav>
-        <ul class="nav nav-tabs">
-            <li class="nav-item"><a class="nav-link" [routerLink]="['login']">Login</a></li>
-            <li class="nav-item"><a class="nav-link" [routerLink]="['register']">Register</a></li>
-            <li class="nav-item"><a class="nav-link" [routerLink]="['users']">Users</a></li>
-            <li class="nav-item"><a class="nav-link" [routerLink]="['todos']">Todos</a></li>
-            <li class="nav-item"><a class="nav-link" [routerLink]="['courses']">Courses</a></li>
-        </ul>
-    </nav>
-</header>
+<div class="row">
+    <div class="col-10">
+        <header>
+            <nav>
+                <ul class="nav nav-tabs">
+                    @if (!authService.isAuthenticated()) {
+                    <li class="nav-item"><a class="nav-link" [routerLink]="['login']">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" [routerLink]="['register']">Register</a></li>
+                    }
+                    @if (authService.isAuthenticated()) {
+                    <li class="nav-item"><a class="nav-link" [routerLink]="['users']">Users</a></li>
+                    }
+                    <li class="nav-item"><a class="nav-link" [routerLink]="['todos']">Todos</a></li>
+                    <li class="nav-item"><a class="nav-link" [routerLink]="['courses']">Courses</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+    <div class="col-2">
+        @if (authService.isAuthenticated()) {
+        <button class="btn btn-link" (click)="authService.onUserLogout()">Logout</button>
+        }
+    </div>
+</div>

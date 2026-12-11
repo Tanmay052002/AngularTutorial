@@ -5,6 +5,7 @@ import { Users } from './components/users/users';
 import { Todo } from './demo/services/todo/todo';
 import { Courses } from './courses/component/courses/courses';
 import { CourseDetail } from './courses/component/courses/course-detail/course-detail';
+import { loginGuard } from './guards/login-guard';
 
 export const routes: Routes = [
     {
@@ -20,7 +21,8 @@ export const routes: Routes = [
         component: Register
     }, {
         path: "users",           // http://localhost:4200/users
-        component: Users
+        component: Users,
+        canActivate: [loginGuard]
     }, {
         path: "todos",           // http://localhost:4200/todos
         component: Todo
