@@ -1,4 +1,76 @@
-<h2>Observable Demo Component</h2>
+<div class="container my-4">
 
-<button class="btn btn-primary" (click)="onSubscribe()">Subscribe</button>
-<button class="btn btn-secondary" (click)="onUnsubscribe()">Unsubscribe</button>
+    <h2 class="mb-4">RxJS Observable Operators Demo</h2>
+
+    <!-- Existing Subscribe / Unsubscribe -->
+    <div class="mb-4">
+        <button class="btn btn-primary me-2" (click)="onSubscribe()">
+            Subscribe
+        </button>
+
+        <button class="btn btn-secondary" (click)="onUnsubscribe()">
+            Unsubscribe
+        </button>
+    </div>
+
+    <hr />
+
+    <!-- Creation and filtering operators -->
+    <h4>1. Range</h4>
+    <button class="btn btn-outline-primary mb-3" (click)="onRange()">
+        Run Range
+    </button>
+
+    <hr />
+
+    <h4>2. Debounce Time</h4>
+    <div class="mb-3">
+        <input type="text" class="form-control" placeholder="Type something..." (input)="onSearch($event)" />
+        <small class="text-muted">
+            Output appears after 500ms of inactivity.
+        </small>
+    </div>
+
+    <hr />
+
+    <h4>3. First</h4>
+    <button class="btn btn-outline-primary mb-3" (click)="onFirst()">
+        Get First
+    </button>
+
+    <hr />
+
+    <h4>4. Last</h4>
+    <button class="btn btn-outline-primary mb-3" (click)="onLast()">
+        Get Last
+    </button>
+
+    <hr />
+
+    <h4>5. Distinct</h4>
+    <button class="btn btn-outline-primary mb-3" (click)="onDistinct()">
+        Remove Duplicates
+    </button>
+
+    <hr />
+
+    <h4>6. Combine Latest</h4>
+    <button class="btn btn-outline-primary mb-3" (click)="onCombineLatest()">
+        Combine Latest
+    </button>
+
+    <hr />
+
+    <h4>7. Reduce</h4>
+    <button class="btn btn-outline-primary mb-3" (click)="onReduce()">
+        Calculate Sum
+    </button>
+
+    <hr />
+
+    <h4>8. Zip</h4>
+    <button class="btn btn-outline-primary mb-3" (click)="onZip()">
+        Zip Values
+    </button>
+
+</div>

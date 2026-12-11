@@ -1,16 +1,106 @@
-<div class="container">
-    <h2 class="text-center mb-3">My Todos</h2>
+<div class="container my-4">
 
-    <div class="row">
-        @for(todo of todoCollection; track $index){
+    <h2 class="text-center mb-4">My Todos</h2>
 
-        <div class="col-4 mb-3">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="text-canter">{{todo.title| uppercase}}</h5>
-                </div>
+    <!-- Add Todo -->
+    <div class="row mb-4">
+        <div class="offset-2 col-6">
+            <input type="text" class="form-control" placeholder="Enter todo title" [(ngModel)]="todoTitle" />
+        </div>
+
+        <div class="col-2">
+            <div class="d-grid">
+                <button class="btn btn-dark" (click)="onAddTodo()">
+                    Add
+                </button>
             </div>
         </div>
-        }
     </div>
+
+    <!-- Fetch Todo By ID -->
+    <div class="row mb-4">
+        <div class="offset-2 col-6">
+            <input type="number" class="form-control" placeholder="Enter Todo ID" [(ngModel)]="searchId" />
+        </div>
+
+        <div class="col-2">
+            <div class="d-grid">
+                <button class="btn btn-primary" (click)="onFetchTodo()">
+                    Fetch
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selected Todo -->
+    @if (selectedTodo(); as todo) {
+
+    <div class="card border-primary mb-4">
+        <div class="card-header bg-primary text-white">
+            Selected Todo
+        </div>
+
+        <div class="card-body">
+            <h5>{{ todo.title | uppercase }}</h5>
+
+            <p>Todo ID: {{ todo.id }}</p>
+            <p>Status: {{ todo.status }}</p>
+
+            <button class="btn btn-danger" (click)="onDeleteTodo(todo.id)">
+                Delete Selected
+            </button>
+        </div>
+    </div>
+
+    }
+
+    <!-- All Todos -->
+    <div class="row">
+
+        @for (todo of todoCollection(); track todo.id) {
+
+        <div class="col-4 mb-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header">
+                    <h5 class="text-center mb-0">
+                        {{ todo.title | uppercase }}
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>ID:</strong> {{ todo.id }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong> {{ todo.status }}
+                    </p>
+
+                    <div class="d-grid">
+                        <button class="btn btn-danger" (click)="onDeleteTodo(todo.id)">
+                            Delete
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        } @empty {
+
+        <div class="col-12">
+            <p class="text-center text-muted">
+                No todos available.
+            </p>
+        </div>
+
+        }
+
+    </div>
+
 </div>
