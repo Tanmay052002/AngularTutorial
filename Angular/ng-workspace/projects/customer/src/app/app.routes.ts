@@ -6,6 +6,7 @@ import { Todo } from './demo/services/todo/todo';
 import { Courses } from './courses/component/courses/courses';
 import { CourseDetail } from './courses/component/courses/course-detail/course-detail';
 import { loginGuard } from './guards/login-guard';
+import { exitGuard } from './guards/exit-guard';
 
 export const routes: Routes = [
     {
@@ -18,7 +19,8 @@ export const routes: Routes = [
         component: Login
     }, {
         path: "register",           // http://localhost:4200/register
-        component: Register
+        component: Register,
+        canDeactivate: [exitGuard]
     }, {
         path: "users",           // http://localhost:4200/users
         component: Users,

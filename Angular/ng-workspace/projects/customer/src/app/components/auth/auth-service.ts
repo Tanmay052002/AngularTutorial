@@ -25,4 +25,6 @@ export class AuthService {
     this.isLoggedIn.set(false);
     this.router.navigate(['/login']);
   }
+
+  
 }

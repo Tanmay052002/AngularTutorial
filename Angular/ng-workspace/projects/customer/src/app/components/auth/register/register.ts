@@ -60,4 +60,8 @@ export class Register implements OnInit {
       ? null
       : { passwordMismatch: true };
   }
+
+  shouldExit() {
+    return confirm("Are you sure to exit from here?")
+  }
 }
