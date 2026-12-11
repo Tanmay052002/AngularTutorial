@@ -1,0 +1,17 @@
+/* update it */
+
+.ng-dirty.ng-invalid[name="AuthorName"] {
+    border-bottom: 4px rgb(138, 16, 16) solid;
+}
+
+.ng-dirty.ng-valid[name="AuthorName"] {
+    border-bottom: 4px rgb(63, 237, 63) solid;
+}
+
+.ng-dirty.ng-invalid[name="textArea"] {
+    border-bottom: 4px rgb(138, 16, 16) solid;
+}
+
+.ng-dirty.ng-valid[name="textArea"] {
+    border-bottom: 4px rgb(63, 237, 63) solid;
+}
