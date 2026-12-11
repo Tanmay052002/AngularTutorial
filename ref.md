@@ -197,3 +197,6 @@ Exponantial BackOf
 - npm install json-server@0.17.4 -g
 - json-server -v
 - json-server --watch db.json
+
+
+synergy2411@outlook.com

@@ -1,0 +1,9 @@
+<p>heavy works!</p>
+
+<form>
+    <input type="text" [formField]="loginForm.email" />
+    <input type="password" [formField]="loginForm.password" />
+    <button (click)="onSubmit()" type="button" [disabled]="loginForm().invalid()">
+        Submit
+    </button>
+</form>

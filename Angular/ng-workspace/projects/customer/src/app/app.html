@@ -3,6 +3,14 @@
 </div>
 
 <router-outlet></router-outlet>
+
+@defer (on viewport) {
+<app-heavy></app-heavy>
+}@placeholder {
+<h3>Loading.... </h3>
+}
+
+
 <!-- <input type="text" [(ngModel)]="title" />
 
 <button (click)="toggle = !toggle" class="btn btn-primary">Toggle</button>
