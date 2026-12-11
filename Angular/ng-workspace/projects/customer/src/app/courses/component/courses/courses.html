@@ -1,0 +1,19 @@
+<div class="container mb-3">
+    <h2 class="text-center mb-2">All Courses</h2>
+
+    <div class="row">
+        @for (course of courses(); track $index) {
+        <div class="col-4">
+            <div class="card clickable" (click)="onSelectCourse(course.id)">
+                <div class="card-header">
+                    <h5 class="text-center">{{ course.title | uppercase }}</h5>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <router-outlet></router-outlet>
+</div>

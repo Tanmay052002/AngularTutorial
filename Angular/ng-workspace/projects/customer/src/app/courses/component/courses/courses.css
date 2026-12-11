@@ -1,0 +1,8 @@
+.clickable {
+    animation: 500ms all ease-in;
+}
+
+.clickable:hover {
+    cursor: pointer;
+    background-color: goldenrod;
+}

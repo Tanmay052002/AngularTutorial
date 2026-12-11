@@ -25,5 +25,37 @@
       "status": "pending",
       "id": 6
     }
+  ],
+  "courses": [
+    {
+      "id": "C001",
+      "title": "Angular Fundamentals",
+      "duration": 30
+    },
+    {
+      "id": "C003",
+      "title": "React.js Development",
+      "duration": 40
+    },
+    {
+      "id": "C004",
+      "title": "Node.js and Express",
+      "duration": 35
+    },
+    {
+      "id": "C005",
+      "title": "Advanced JavaScript",
+      "duration": 20
+    },
+    {
+      "id": "C007",
+      "title": "SQL and Database Design",
+      "duration": 15
+    },
+    {
+      "id": "C008",
+      "title": "RxJS and Observables",
+      "duration": 12
+    }
   ]
 }
