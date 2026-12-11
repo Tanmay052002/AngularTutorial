@@ -1,8 +1,6 @@
 import { Routes } from '@angular/router';
 import { Login } from './components/auth/login/login';
 import { Register } from './components/auth/register/register';
-import { Users } from './components/users/users';
-import { Todo } from './demo/services/todo/todo';
 import { Courses } from './courses/component/courses/courses';
 import { CourseDetail } from './courses/component/courses/course-detail/course-detail';
 import { loginGuard } from './guards/login-guard';
@@ -20,15 +18,18 @@ export const routes: Routes = [
         component: Login
     }, {
         path: "register",           // http://localhost:4200/register
-        component: Register,
+        loadComponent: () => import('./components/auth/register/register').then(m => m.Register),
         canDeactivate: [exitGuard]
     }, {
         path: "users",           // http://localhost:4200/users
-        component: Users,
+        // component: Users,
+        loadComponent: () => import('./components/users/users').then(m => m.Users),
         canActivate: [loginGuard]
     }, {
         path: "todos",           // http://localhost:4200/todos
-        component: Todo
+        // component: Todo,
+        loadComponent: () => import('./demo/services/todo/todo').then(m => m.Todo),
+
     }, {
         path: "courses",           // http://localhost:4200/courses
         component: Courses,
