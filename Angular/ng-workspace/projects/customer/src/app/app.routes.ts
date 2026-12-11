@@ -7,6 +7,7 @@ import { Courses } from './courses/component/courses/courses';
 import { CourseDetail } from './courses/component/courses/course-detail/course-detail';
 import { loginGuard } from './guards/login-guard';
 import { exitGuard } from './guards/exit-guard';
+import { courseResolver } from './resolvers/course-resolver';
 
 export const routes: Routes = [
     {
@@ -34,7 +35,10 @@ export const routes: Routes = [
         children: [
             {
                 path: ":courseId",
-                component: CourseDetail
+                component: CourseDetail,
+                resolve: {
+                    course: courseResolver,
+                }
             }  // http://localhost:4200/courses/c003
         ]
     }, {
