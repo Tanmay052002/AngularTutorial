@@ -11,6 +11,7 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
           const backOffMs = Math.pow(2, retryCount - 1) * 1000;
           return timer(backOffMs);
         }
+        console.log("[ERROR TYPE]", error);
         return throwError(() => of(error));
       }
     }),
